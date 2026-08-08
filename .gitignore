@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Generated test artifacts
+test_data/
+test_outputs/
+test_results/
+logs/
+.history/
+
+# Loose test files (generated from MCP server testing)
+*-drc.json
+*-erc.json
+test_board.*
+test_routing.*
+test_schematic.kicad_sch
+untitled.*
+
+# Others
+plans/
+skills/
+misc/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# KiCad lock files
+*.lck
+*.kicad_pcb.lck
+*.kicad_pro.lck
+
+# KiCad MCP session/checkpoint files (generated at runtime)
+.kicad_mcp_session.json
+.kicad_mcp_drc_history.json
+.kicad_mcp_checkpoints/
+.kicad_mcp_intent.json
+
+# Activity log (generated at runtime)
+activity.log

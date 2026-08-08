@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/KiCad/kicad-cli/master/pcm/schemas/pcm.v1.json",
+  "name": "Kicad-EDA-MCP",
+  "description": "MCP server for controlling KiCad — schematics, PCBs, manufacturing outputs, design checks, library management, algorithmic routing, and quality gates — through any MCP-compatible AI assistant.",
+  "description_full": "A Model Context Protocol (MCP) server providing ~280-306 operations across 22 routers for KiCad EDA automation. Features include: IPC API + kicad-cli + SWIG control layers, progressive disclosure for context economy, KLC compliance checks, parametric footprint generation (IPC-7351 generators), specialized symbol generators (STM32/AVR/connectors), visual diff tools, algorithmic PCB routing with full Freerouting pipeline, cascading quality gates, project checkpoints, DRC progress tracking, and pure-math PCB calculators. Works with any MCP-compatible AI assistant.",
+  "identifier": "io.github.kicad-eda-mcp",
+  "type": "plugin",
+  "author": {
+    "name": "KiCad-EDA-MCP Contributors",
+    "contact": {
+      "web": "https://github.com/Akhil-Chaturvedi/KiCad-EDA-MCP"
+    }
+  },
+  "maintainer": {
+    "name": "KiCad-EDA-MCP Contributors",
+    "contact": {
+      "web": "https://github.com/Akhil-Chaturvedi/KiCad-EDA-MCP"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/Akhil-Chaturvedi/KiCad-EDA-MCP"
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "status": "pre-release",
+      "kicad_version": "any",
+      "download_sha256": "PLACEHOLDER",
+      "download_size": 0,
+      "install_size": 0,
+      "platforms": ["windows", "linux", "macos"]
+    }
+  ]
+}
