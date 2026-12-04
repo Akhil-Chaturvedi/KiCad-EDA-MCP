@@ -551,7 +551,21 @@ async def kicad_schematic_edit(
             comp = sch.components.get(reference)
             if comp is None:
                 return error(f"Component {reference} not found")
-            comp.set_property(property_name, property_value)
+            # Dedicated fields (footprint/value/reference) must use their
+            # dedicated setters — generic set_property() only writes to the
+            # free-form properties dict, which is not serialized into the file
+            # (e.g. Footprint is written as (property "Footprint" ...) from
+            # the dedicated comp.footprint attribute).
+            dedicated = {
+                "footprint": lambda v: setattr(comp, "footprint", v),
+                "value": lambda v: setattr(comp, "value", v),
+                "reference": lambda v: setattr(comp, "reference", v),
+            }
+            name_lower = property_name.lower()
+            if name_lower in dedicated:
+                dedicated[name_lower](property_value)
+            else:
+                comp.set_property(property_name, property_value)
             return ok({"reference": reference, "property": property_name, "value": property_value},
                       message=f"Property '{property_name}' set on {reference}")
         except RuntimeError as e:
@@ -567,7 +581,16 @@ async def kicad_schematic_edit(
             comp = sch.components.get(reference)
             if comp is None:
                 return error(f"Component {reference} not found")
-            val = comp.get_property(property_name)
+            name_lower = property_name.lower()
+            dedicated_getters = {
+                "footprint": lambda: getattr(comp, "footprint", None),
+                "value": lambda: getattr(comp, "value", None),
+                "reference": lambda: getattr(comp, "reference", None),
+            }
+            if name_lower in dedicated_getters:
+                val = dedicated_getters[name_lower]()
+            else:
+                val = comp.get_property(property_name)
             return ok({"reference": reference, "property": property_name, "value": val})
         except RuntimeError as e:
             return error(str(e))
